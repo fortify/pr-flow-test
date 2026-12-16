@@ -17,7 +17,7 @@ permissions:
   pull-requests: read
 jobs:
   pr-flow:
-    uses: fortify/shared-github/.github/workflows/reusable-pr-flow.yml@0d1277673d552fbeb9b8357322b59124c7801527
+    uses: fortify/shared-github/.github/workflows/reusable-pr-flow.yml@0d12776798ae726ec56fe894c4997672db860727
     with:
       pr: ${{ inputs.pr }}
       timeout-seconds: '120'

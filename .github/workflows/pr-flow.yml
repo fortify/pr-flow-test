@@ -2,6 +2,8 @@ name: PR flow
 on:
   pull_request:
     types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
   issue_comment:
     types: [created]
   workflow_dispatch:
@@ -15,7 +17,7 @@ permissions:
   pull-requests: read
 jobs:
   pr-flow:
-    uses: fortify/shared-github/.github/workflows/reusable-pr-flow.yml@1e9860f272a3da7e3b3aa2145fb90295d8b5217e
+    uses: fortify/shared-github/.github/workflows/reusable-pr-flow.yml@0d12776798ae726ec56fe894c4997672db860727
     with:
       pr: ${{ inputs.pr }}
       timeout-seconds: '120'

@@ -10,7 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Record push
-        run: printf 'Push of %s by %s\n' "$GITHUB_SHA" "$GITHUB_ACTOR"
+        run: |
+          printf 'Workflow-change pilot: push of %s by %s\n' "$GITHUB_SHA" "$GITHUB_ACTOR"
       - uses: fortify/shared-github/actions/fortify/pr-flow@a5a9025825f0beddf581604a8f190e63f9309d57
         if: endsWith(github.actor, '[bot]')
         with:

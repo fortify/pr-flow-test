@@ -9,6 +9,6 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: fortify/shared-github/actions/fortify/pr-flow@4f0c0c3416bea649c3a9cba7f192e60d812aeb53
+      - uses: fortify/shared-github/actions/fortify/pr-flow@a5a9025825f0beddf581604a8f190e63f9309d57
         with:
           operation: check-pr

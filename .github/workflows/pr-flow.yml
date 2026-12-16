@@ -1,0 +1,23 @@
+name: PR flow
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: PR number
+        required: true
+        type: string
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  pr-flow:
+    uses: fortify/shared-github/.github/workflows/reusable-pr-flow.yml@1e9860f272a3da7e3b3aa2145fb90295d8b5217e
+    with:
+      pr: ${{ inputs.pr }}
+      timeout-seconds: '120'
+    secrets:
+      PR_FLOW_APP_PRIVATE_KEY: ${{ secrets.PR_FLOW_APP_PRIVATE_KEY }}

@@ -1,0 +1,14 @@
+name: PR changelog check
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: fortify/shared-github/actions/fortify/pr-flow@4f0c0c3416bea649c3a9cba7f192e60d812aeb53
+        with:
+          operation: check-pr

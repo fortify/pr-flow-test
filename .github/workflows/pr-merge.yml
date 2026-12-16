@@ -1,0 +1,24 @@
+name: PR merge
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+jobs:
+  merge:
+    if: github.event.issue.pull_request && startsWith(github.event.comment.body, '/merge')
+    concurrency:
+      group: pr-merge-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    steps:
+      - id: app
+        uses: fortify/shared-github/actions/3rdparty/actions/create-github-app-token/v3@90fe3e2f613a5ed8f030e5ab117ba58ce847e133
+        with:
+          client-id: ${{ vars.PR_FLOW_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PR_FLOW_APP_PRIVATE_KEY }}
+      - uses: fortify/shared-github/actions/fortify/pr-flow@4f0c0c3416bea649c3a9cba7f192e60d812aeb53
+        with:
+          operation: merge-pr
+          github-token: ${{ steps.app.outputs.token }}
+          timeout-seconds: '120'
